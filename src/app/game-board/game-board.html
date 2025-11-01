@@ -1,0 +1,31 @@
+<div class="container text-center mt-5">
+  <h2 class="mb-4 text-white fw-bold">🧠 Memory Match Game</h2>
+
+  <div class="timer-box mb-3 text-white">
+    ⏱️ <span class="fw-bold">{{ timer }}</span>s remaining
+  </div>
+
+  <div class="row justify-content-center">
+    <div
+      class="col-3 col-sm-2 card-box m-2 text-center rounded"
+      *ngFor="let card of cards"
+      (click)="flipCard(card)"
+    >
+      <div class="inner" [class.flipped]="card.flipped || card.matched">
+        <div class="front">👁️</div>
+        <div class="back">{{ card.value }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="gameOver" class="alert alert-danger mt-3 fs-5">
+    ⏰ Time’s up! Try again.
+  </div>
+  <div *ngIf="gameWon" class="alert alert-success mt-3 fs-5">
+    🎉 You won the game!
+  </div>
+
+  <button class="btn btn-outline-light mt-3" (click)="resetGame()">
+    🔁 Restart
+  </button>
+</div>
